@@ -24,53 +24,43 @@ import (
 	"k8s.io/utils/ptr"
 )
 
-const (
-	FalcoExtensionType = "shoot-falco-service"
-)
+const FalcoExtensionType = "shoot-falco-service"
 
 type FalcoServiceConfig struct {
-	APIVersion   string        `json:"apiVersion"`
-	Kind         string        `json:"kind"`
-	FalcoVersion string        `json:"falcoVersion"`
-	AutoUpdate   bool          `json:"autoUpdate"`
-	Rules        FalcoRules    `json:"rules"`
-	Destinations []FalcoDest   `json:"destinations"`
+	// APIVersion is gardener extension api version
+	APIVersion string `json:"apiVersion"`
+	// Kind is extension type
+	Kind string `json:"kind"`
+	// Destinations are the sinks that consume Falco events
+	Destinations []FalcoDestination `json:"destinations,omitempty"`
 }
 
-type FalcoRules struct {
-	Standard []string `json:"standard"`
-}
-
-type FalcoDest struct {
+type FalcoDestination struct {
+	// Name is the destination name
 	Name string `json:"name"`
 }
 
-func newFalcoServiceConfig() *FalcoServiceConfig {
+func NewFalcoConfig() *FalcoServiceConfig {
 	return &FalcoServiceConfig{
 		APIVersion:   "falco.extensions.gardener.cloud/v1alpha1",
 		Kind:         "FalcoServiceConfig",
-		FalcoVersion: "0.40.0",
-		AutoUpdate:   true,
-		Rules: FalcoRules{
-			Standard: []string{"falco-rules"},
-		},
-		Destinations: []FalcoDest{
-			{Name: "logging"},
-		},
+		Destinations: []FalcoDestination{{Name: "stdout"}},
 	}
 }
 
 func NewFalcoExtension() (*gardener.Extension, error) {
-	cfg := newFalcoServiceConfig()
-	raw, err := json.Marshal(cfg)
-	if err != nil {
-		return nil, err
+	falcoConfig := NewFalcoConfig()
+	jsonFalcoConfig, encodingErr := json.Marshal(falcoConfig)
+	if encodingErr != nil {
+		return nil, encodingErr
 	}
-	return &gardener.Extension{
+
+	falcoExtension := &gardener.Extension{
 		Type:           FalcoExtensionType,
-		Disabled:       ptr.To(false),
-		ProviderConfig: &apimachineryRuntime.RawExtension{Raw: raw},
-	}, nil
+		ProviderConfig: &apimachineryRuntime.RawExtension{Raw: jsonFalcoConfig},
+	}
+
+	return falcoExtension, nil
 }
 
 func DisableFalcoExtension() (*gardener.Extension, error) {
