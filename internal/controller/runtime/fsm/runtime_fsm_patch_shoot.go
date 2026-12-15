@@ -291,6 +291,7 @@ func getPatchOptions(ctx context.Context, m *fsm, s *systemState, auditLogConfig
 		ExistingDNS:                     s.shoot.Spec.DNS,
 		NetworkRestrictionGlobalEnabled: m.NetworkRestrictionGlobalEnabled,
 		FalcoEnabled:                    m.FalcoEnabled,
+		FalcoRulesConfigMapName:         m.FalcoRulesConfigMapName,
 	}
 
 	if m.RegistryCacheConfigControllerEnabled {

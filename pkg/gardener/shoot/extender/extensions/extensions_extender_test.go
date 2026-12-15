@@ -196,7 +196,7 @@ func TestNewExtensionsExtenderForCreate(t *testing.T) {
 				},
 			}
 
-			extender := NewExtensionsExtenderForCreate(context.Background(), fakeClient, config, testcase.inputAuditLogData, testcase.apiServerACLEnabled, testcase.networkRestrictionEnabled, testcase.falcoEnabled)
+			extender := NewExtensionsExtenderForCreate(context.Background(), fakeClient, config, testcase.inputAuditLogData, testcase.apiServerACLEnabled, testcase.networkRestrictionEnabled, testcase.falcoEnabled, "")
 
 			err := extender(testRuntime, shoot)
 			assert.NoError(t, err)
@@ -589,7 +589,7 @@ func TestNewExtensionsExtenderForPatch(t *testing.T) {
 			nvidiaOpenshellExistsInOutput := isNvidiaOpenshellEnabled(testRuntime) || existingExtension(NvidiaOpenshellExtensionType, prevShoot) != nil
 			falcoExistsInOutput := testCase.falcoEnabled || existingExtension(FalcoExtensionType, prevShoot) != nil
 
-			extender := NewExtensionsExtenderForPatch(context.Background(), fakeClient, config, testCase.inputAuditLogData, testCase.previousExtensions, testCase.apiServerACLEnabled, testCase.networkRestrictionEnabled, map[string]string{}, testCase.falcoEnabled)
+			extender := NewExtensionsExtenderForPatch(context.Background(), fakeClient, config, testCase.inputAuditLogData, testCase.previousExtensions, testCase.apiServerACLEnabled, testCase.networkRestrictionEnabled, map[string]string{}, testCase.falcoEnabled, "")
 			orderMap := getExpectedExtensionsOrderMapForPatch(testCase.previousExtensions, testCase.networkRestrictionEnabled, auditLogDataProvided, registryCacheDataProvided, kubeApiServerACLEnabled, nvidiaOpenshellExistsInOutput, falcoExistsInOutput, testCase.removedExtensionTypes)
 
 			err := extender(testRuntime, shoot)

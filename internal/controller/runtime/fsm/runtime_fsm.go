@@ -43,6 +43,7 @@ type RCCfg struct {
 	RuntimeBootstrapperEnabled           bool
 	RuntimeBootstrapperInstaller         RuntimeBootstrapperInstaller
 	FalcoEnabled                         bool
+	FalcoRulesConfigMapName              string
 	config.Config
 }
 

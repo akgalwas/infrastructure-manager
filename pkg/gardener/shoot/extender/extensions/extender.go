@@ -28,7 +28,7 @@ type Extension struct {
 	Strategy Strategy
 }
 
-func NewExtensionsExtenderForCreate(ctx context.Context, kcpClient client.Client, config config.ConverterConfig, auditLogData auditlogs.AuditLogData, apiServerAclEnabled, networkingRestrictionsGlobalEnabled bool, falcoEnabled bool) func(runtime imv1.Runtime, shoot *gardener.Shoot) error {
+func NewExtensionsExtenderForCreate(ctx context.Context, kcpClient client.Client, config config.ConverterConfig, auditLogData auditlogs.AuditLogData, apiServerAclEnabled, networkingRestrictionsGlobalEnabled bool, falcoEnabled bool, falcoRulesConfigMapName string) func(runtime imv1.Runtime, shoot *gardener.Shoot) error {
 	return newExtensionsExtender([]Extension{
 		{
 			Type: NetworkFilterType,
@@ -103,7 +103,7 @@ func NewExtensionsExtenderForCreate(ctx context.Context, kcpClient client.Client
 	}, nil)
 }
 
-func NewExtensionsExtenderForPatch(ctx context.Context, kcpClient client.Client, config config.ConverterConfig, auditLogData auditlogs.AuditLogData, extensionsOnTheShoot []gardener.Extension, apiServerAclEnabled, networkingRestrictionsGlobalEnabled bool, registryCacheGardenSecretNames map[string]string, falcoEnabled bool) func(runtime imv1.Runtime, shoot *gardener.Shoot) error {
+func NewExtensionsExtenderForPatch(ctx context.Context, kcpClient client.Client, config config.ConverterConfig, auditLogData auditlogs.AuditLogData, extensionsOnTheShoot []gardener.Extension, apiServerAclEnabled, networkingRestrictionsGlobalEnabled bool, registryCacheGardenSecretNames map[string]string, falcoEnabled bool, falcoRulesConfigMapName string) func(runtime imv1.Runtime, shoot *gardener.Shoot) error {
 	return newExtensionsExtender([]Extension{
 		{
 			Type: AuditlogExtensionType,

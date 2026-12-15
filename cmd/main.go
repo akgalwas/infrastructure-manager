@@ -124,6 +124,7 @@ func main() {
 	var networkRestrictionGlobalEnabled bool
 	var runtimeBootstrapperEnabled bool
 	var falcoEnabled bool
+	var falcoRulesConfigMapName string
 	var runtimeBootstrapperKCPConfigName string
 	var runtimeBootstrapperKCPPullSecretName string
 	var runtimeBootstrapperManifestsConfigMapName string
@@ -174,6 +175,7 @@ func main() {
 	flag.BoolVar(&apiServerAclEnabled, "api-server-acl-enabled", false, "Feature flag to enable the shoot API server ACL extender which restricts access to the API server to a defined set of CIDRs")
 	flag.BoolVar(&networkRestrictionGlobalEnabled, "network-restriction-enabled", true, "Feature flag to enable network restriction on the project scope")
 	flag.BoolVar(&falcoEnabled, "falco-enabled", false, "Feature flag to enable Falco integration")
+	flag.StringVar(&falcoRulesConfigMapName, "falco-rules-config-map-name", "", "Name of the ConfigMap holding custom Falco rules to apply to the Falco extension")
 
 	// Runtime bootstrapper configuration
 	flag.StringVar(&runtimeBootstrapperManifestsConfigMapName, "runtime-bootstrapper-manifests-config-map-name", "runtime-bootstrapper-manifests", "Config map with Runtime Bootstrapper manifests.")
@@ -425,6 +427,7 @@ func main() {
 		RuntimeBootstrapperEnabled:           runtimeBootstrapperEnabled,
 		RuntimeBootstrapperInstaller:         runtimeBootstrapperInstaller,
 		FalcoEnabled:                         falcoEnabled,
+		FalcoRulesConfigMapName:              falcoRulesConfigMapName,
 	}
 
 	runtimeReconciler := runtimecontroller.NewRuntimeReconciler(
